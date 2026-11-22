@@ -116,16 +116,15 @@
   }
   function talkCard(t) {
     const q = t.quote && t.quote.text;
-    return `<article class="talk">
+    return `<article class="talk${t.image ? " has-img" : ""}">
       ${t.image ? `<img class="talk-img" src="${url(t.image)}" alt="${esc(t.title)}" loading="lazy">` : ""}
       <div class="talk-body">
-        <div class="talk-top">
-          <span class="badge">${esc(t.format)}</span>
-          ${t.logo ? `<img class="talk-logo" src="${url(t.logo)}" alt="${esc(t.host)}" loading="lazy">` : ""}
-        </div>
+        <p class="talk-meta"><span class="fmt">${esc(t.format)}</span> · ${esc(t.dateLabel)}</p>
         <h3>${esc(t.title)}</h3>
-        <div><span class="host">${esc(t.host)}</span>${t.hostNote ? `<div class="host-note">${esc(t.hostNote)}</div>` : ""}</div>
-        <span class="when">${esc(t.dateLabel)}</span>
+        <div class="talk-host">
+          ${t.logo ? `<img class="talk-logo" src="${url(t.logo)}" alt="" loading="lazy">` : ""}
+          <div><span class="host">${esc(t.host)}</span>${t.hostNote ? `<div class="host-note">${esc(t.hostNote)}</div>` : ""}</div>
+        </div>
         ${t.description ? `<p class="desc">${esc(t.description)}</p>` : ""}
         ${t.gallery && t.gallery.length ? `<div class="gallery">${t.gallery.map(g => `<img src="${url(g)}" alt="" loading="lazy">`).join("")}</div>` : ""}
         ${t.photoCredit ? `<span class="credit">צילום: ${esc(t.photoCredit)}</span>` : ""}
