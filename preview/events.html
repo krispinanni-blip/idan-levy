@@ -2,10 +2,41 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>עידן לוי</title>
-<link rel="canonical" href="../events.html">
-<meta http-equiv="refresh" content="0; url=../events.html">
+<title>אירועים בתחום | עידן לוי</title>
+<meta name="description" content="אירועי פמילי אופיס והשקעות משפחתיות קרובים: תאריך, מיקום, מארגן וקישור רשמי.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Heebo:wght@300;400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="content/data.js"></script>
+<script defer src="assets/site.js"></script>
 </head>
-<body><p>האתר עבר לכתובת הראשית. <a href="../events.html">להמשך</a></p></body>
+<body data-page="events">
+
+<a href="#main" class="skip">דילוג לתוכן הראשי</a>
+<header id="site-header"></header>
+
+<main id="main">
+
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>אירועים בתחום</h1>
+      <p>אירועי פמילי אופיס והשקעות משפחתיות שכדאי להכיר, לפי תאריך.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div data-render="events"></div>
+      <p class="empty-note" data-show-if-not="events">כרגע אין אירועים קרובים ברשימה. אירועים חדשים יתווספו כאן.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+</body>
 </html>
