@@ -1,8 +1,8 @@
 /*
   כל התוכן המתעדכן של האתר נמצא בקובץ הזה.
-  כדי להוסיף מאמר, אירוע, הרצאה, תמונה או משוב, מוסיפים פריט לרשימה המתאימה.
-  אין צורך לגעת בעיצוב. הוראות מפורטות: README.md
-  רשימה ריקה = המדור מוסתר מהתפריט ומדף הבית.
+  מוסיפים פריט לרשימה המתאימה, שומרים ומעלים. אין צורך לגעת בעיצוב.
+  הוראות מלאות עם דוגמאות: README.md
+  רשימה ריקה = המדור מוסתר מהתפריט ומדף הבית. אין צורך למחוק כלום.
 */
 window.SITE_DATA = {
 
@@ -11,34 +11,70 @@ window.SITE_DATA = {
     phone: "054-4947627",
     whatsapp: "https://wa.me/972544947627",
     linkedin: "https://www.linkedin.com/in/idan-levy-80a87395/",
-    // קישור לטופס מבדק המוכנות. כל עוד ריק, הכפתורים פותחים מייל לעידן.
-    readinessForm: ""
+    // טופס מבדק המוכנות (Google Forms). כל כפתורי המבדק באתר מובילים אליו.
+    readinessForm: "https://docs.google.com/forms/d/e/1FAIpQLSdSgk1U9V-tpDEf0Mqx8EUnVv_Zl7PQfdmi1PvK5dsR4e8DLg/viewform"
   },
 
   /*
-    מאמרים, ראיונות ופרקי פודקאסט.
-    type: "article" | "interview" | "podcast"
-    date בפורמט YYYY-MM-DD. image ו-audio הם אופציונליים.
-    url: הנתיב לעמוד המאמר, למשל "articles/what-is-a-family-office.html".
-    לפודקאסט אפשר להוסיף listenUrl (Spotify / YouTube) במקום עמוד.
-    דוגמה:
-    {
-      type: "article",
-      title: "מהו פמילי אופיס?",
-      excerpt: "תקציר של שתיים-שלוש שורות.",
-      category: "Family Offices",
-      date: "2026-12-01",
-      image: "images/articles/what-is-a-family-office.jpg",
-      url: "articles/what-is-a-family-office.html"
-    }
+    נושאי התוכן. משמשים למיון בספריית התוכן.
+    נושא מופיע באתר רק כשיש לפחות פריט אחד שמשויך אליו.
+    אפשר להוסיף נושא חדש: id באנגלית (בלי רווחים), he = השם בעברית, en = השם באנגלית לעתיד.
   */
-  articles: [],
+  topics: [
+    { id: "structure",        he: "מבנה ה־Family Office",        en: "Family Office Structure" },
+    { id: "strategy",         he: "אסטרטגיות השקעה",              en: "Investment Strategies" },
+    { id: "direct",           he: "השקעות ישירות",                en: "Direct Investments" },
+    { id: "private-equity",   he: "Private Equity",               en: "Private Equity" },
+    { id: "co-investment",    he: "השקעות משותפות",               en: "Co-Investments" },
+    { id: "wealth",           he: "ניהול הון משפחתי",             en: "Family Wealth Management" },
+    { id: "succession",       he: "העברה בין־דורית",              en: "Succession" },
+    { id: "global",           he: "מגמות בינלאומיות",             en: "Global Trends" },
+    { id: "working-families", he: "עבודה מול משפחות משקיעות",     en: "Working with Investing Families" }
+  ],
 
   /*
-    אירועים בתחום שעידן בוחר להציג. רק אירועים מאומתים.
+    ספריית התוכן: מאמרים, ניתוחים, סרטונים, ראיונות, פודקאסטים ומדריכים.
+    הפריטים החדשים ביותר מופיעים אוטומטית בדף הבית.
+
+    שדות:
+      type      "article" מאמר | "analysis" ניתוח | "video" סרטון | "interview" ראיון
+                | "podcast" פודקאסט | "guide" מדריך
+      title     כותרת (חובה)
+      date      תאריך פרסום YYYY-MM-DD (חובה)
+      excerpt   תקציר של שתיים-שלוש שורות
+      topics    רשימת נושאים מתוך topics למעלה, למשל ["direct", "strategy"]
+      image     תמונה ראשית, למשל "images/library/my-article.jpg" (לסרטון YouTube לא חובה)
+      url       עמוד באתר, למשל "articles/my-article.html" (למאמר, מדריך או ראיון כתוב)
+      externalUrl  קישור חיצוני (פרק בספוטיפיי, ראיון באתר אחר)
+      video     { provider: "youtube", id: "מזהה הסרטון" } או { provider: "vimeo", id: "123456" }
+      duration  משך, למשל "18 דקות" (אופציונלי)
+      lang      "he" (ברירת מחדל) או "en" לגרסה האנגלית העתידית
+
+    דוגמה למאמר:
+    {
+      type: "article",
+      title: "איך משפחות בוחנות השקעה ישירה",
+      date: "2027-01-10",
+      excerpt: "תקציר קצר.",
+      topics: ["direct"],
+      url: "articles/direct-investments.html"
+    }
+    דוגמה לסרטון (בלי עמוד נפרד, מתנגן בתוך הספרייה):
+    {
+      type: "video",
+      title: "שם ההרצאה",
+      date: "2027-01-20",
+      excerpt: "על מה מדברים בסרטון.",
+      topics: ["working-families"],
+      video: { provider: "youtube", id: "AbCdEfGhIjK" }
+    }
+  */
+  library: [],
+
+  /*
+    אירועים וכנסים בתחום. רק אירועים מאומתים.
     date בפורמט YYYY-MM-DD. אירוע שתאריכו עבר יורד מהרשימה אוטומטית.
     online: true לאירוע מקוון (אז אין צורך ב-location).
-    דוגמה:
     {
       title: "שם האירוע",
       date: "2027-02-10",
@@ -51,16 +87,17 @@ window.SITE_DATA = {
   events: [],
 
   /*
-    הרצאות וסדנאות שכבר התקיימו. מוצגות מהחדשה לישנה לפי sortDate.
-    שדות חובה: title, host, dateLabel, sortDate, format.
-    שדות אופציונליים (מוסתרים כשהם ריקים):
-      hostNote   שורת רקע על הגוף המארח
-      description תיאור קצר
-      logo       נתיב ללוגו מאושר, למשל "images/logos/gaia.png"
-      image      תמונה ראשית מהאירוע
-      gallery    רשימת תמונות נוספות
-      photoCredit קרדיט צילום
-      link, linkLabel  קישור רשמי לאירוע או להקלטה
+    הרצאות וסדנאות שעידן העביר. מוצגות מהחדשה לישנה לפי sortDate.
+    חובה: title, host, dateLabel, sortDate, format.
+    אופציונלי (מוסתר כשהוא ריק):
+      hostNote     שורת רקע על הגוף המארח
+      description  תיאור קצר
+      logo         לוגו מאושר, למשל "images/logos/gaia.png"
+      image        תמונה מהאירוע
+      gallery      רשימת תמונות נוספות
+      photoCredit  קרדיט צילום
+      video        הקלטה: { provider: "youtube", id: "..." } או { provider: "vimeo", id: "..." }
+      link, linkLabel  קישור רשמי לאירוע
       quote: { text, name, role }  רק עם אישור לפרסום
   */
   talks: [
