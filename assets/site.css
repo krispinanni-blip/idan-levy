@@ -307,6 +307,39 @@ footer.site{background:var(--ink);color:rgba(255,255,255,.8);font-size:15px;padd
 .article-meta{font-size:16px!important;color:var(--muted)}
 .article-foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 
+/* מארחי הרצאות: רצועת לוגואים בגווני אפור */
+.hosts{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:36px 56px;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hosts li{display:flex;align-items:center;height:44px}
+.hosts a{display:flex;align-items:center;height:100%}
+.hosts img{height:100%;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:opacity .15s,filter .15s}
+.hosts a:hover img,.hosts a:focus-visible img{filter:none;opacity:1}
+
+/* גלריה: שומרת על הפרופורציות המקוריות */
+.shots{columns:3 300px;column-gap:20px}
+.shot{break-inside:avoid;margin:0 0 20px}
+.shot-open{display:block;width:100%;padding:0;border:0;background:var(--sand);cursor:zoom-in}
+.shot-open img{width:100%;height:auto;transition:opacity .15s}
+.shot-open:hover img{opacity:.92}
+.shot figcaption{font-size:14px;color:var(--muted);padding-top:8px}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);max-height:94vh;margin:auto;overflow:visible}
+.lightbox::backdrop{background:rgba(15,31,56,.88)}
+.lightbox figure{margin:0}
+.lightbox img{max-width:min(1200px,94vw);max-height:84vh;width:auto;height:auto;margin:0 auto}
+.lightbox figcaption{color:rgba(255,255,255,.85);font-size:15px;text-align:center;padding-top:10px}
+.lightbox button{position:fixed;background:rgba(15,31,56,.6);color:#fff;border:1px solid rgba(255,255,255,.5);font:400 15px var(--f-body);cursor:pointer}
+.lightbox .lb-close{top:16px;inset-inline-start:16px;padding:9px 16px}
+.lightbox .lb-prev,.lightbox .lb-next{top:50%;width:48px;height:48px;margin-top:-24px;font-size:28px;line-height:1}
+.lightbox .lb-prev{right:16px}
+.lightbox .lb-next{left:16px}
+.lightbox button:hover{background:var(--blue)}
+
+/* חוות דעת */
+.testimonials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
+.testimonial{margin:0;padding-inline-start:24px;border-inline-start:1px solid var(--gold)}
+.testimonial blockquote{font-family:var(--f-head);font-size:20px;line-height:1.65;color:var(--ink);margin-bottom:14px}
+.testimonial figcaption b{display:block;font-weight:500}
+.testimonial figcaption span{font-size:15px;color:var(--muted)}
+
 /* נגישות */
 .skip{position:absolute;top:-60px;inset-inline-start:16px;z-index:50;background:var(--ink);color:#fff;padding:12px 20px;font-weight:500}
 .skip:focus{top:12px}
@@ -327,6 +360,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .hero-text{padding:64px 36px;padding-inline-start:var(--gutter)}
 }
 @media (max-width:900px){
+  .testimonials{grid-template-columns:1fr}
+  .shots{columns:2 220px;column-gap:14px}
+  .shot{margin-bottom:14px}
+  .hosts{gap:28px 40px}
+  .hosts li{height:36px}
   .items{grid-template-columns:1fr;gap:40px}
   .guide-grid{gap:28px}
   .talk.has-img .video{min-height:0;aspect-ratio:16/9}

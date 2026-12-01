@@ -20,6 +20,7 @@
       typesPlural: { article: "מאמרים", analysis: "ניתוחים", video: "סרטונים", interview: "ראיונות", podcast: "פודקאסטים", guide: "מדריכים" },
       read: "לקריאה", watch: "לצפייה", listen: "להאזנה", open: "לפרטים",
       play: "הפעלת הסרטון",
+      enlarge: "הגדלת התמונה", close: "סגירה", prev: "התמונה הקודמת", next: "התמונה הבאה",
       online: "מקוון",
       eventSite: "לאתר האירוע",
       talkLink: "לפרטים על האירוע",
@@ -69,7 +70,13 @@
       .filter(e => new Date(e.date + "T00:00:00") >= today)
       .sort((a, b) => a.date.localeCompare(b.date));
   }
-  const has = { library: library().length > 0, events: upcomingEvents().length > 0 };
+  const has = {
+    library: library().length > 0,
+    events: upcomingEvents().length > 0,
+    hosts: (DATA.hosts || []).some(h => h.logo),
+    gallery: (DATA.gallery || []).length > 0,
+    testimonials: (DATA.testimonials || []).filter(ofLang).length > 0
+  };
 
   function fmtDate(iso) {
     try { return new Date(iso + "T00:00:00").toLocaleDateString(T.locale, { day: "numeric", month: "long", year: "numeric" }); }
@@ -223,17 +230,71 @@
     </article>`;
   }
 
+  function hostLogo(h) {
+    const img = `<img src="${url(h.logo)}" alt="${esc(h.name)}" loading="lazy">`;
+    return `<li>${h.url ? `<a href="${esc(h.url)}" target="_blank" rel="noopener">${img}</a>` : img}</li>`;
+  }
+  function galleryItem(g, i) {
+    return `<figure class="shot">
+      <button type="button" class="shot-open" data-index="${i}" aria-label="${T.enlarge}: ${esc(g.alt)}">
+        <img src="${url(g.src)}" alt="${esc(g.alt)}" loading="lazy"${g.w ? ` width="${g.w}" height="${g.h}"` : ""}>
+      </button>
+      ${g.event || g.credit ? `<figcaption>${esc(g.event || "")}${g.credit ? ` · ${T.photo}: ${esc(g.credit)}` : ""}</figcaption>` : ""}
+    </figure>`;
+  }
+  function testimonialItem(t) {
+    const who = [t.role, t.org].filter(Boolean).map(esc).join(", ");
+    return `<figure class="testimonial">
+      <blockquote>${esc(t.text)}</blockquote>
+      <figcaption><b>${esc(t.name)}</b>${who ? `<span>${who}</span>` : ""}</figcaption>
+    </figure>`;
+  }
+
   document.querySelectorAll("[data-render]").forEach(el => {
     const limit = parseInt(el.dataset.limit || "0", 10) || undefined;
     switch (el.dataset.render) {
       case "latest":
       case "library": el.innerHTML = library().slice(0, limit).map(itemCard).join(""); break;
       case "events": el.innerHTML = upcomingEvents().slice(0, limit).map(eventRow).join(""); break;
+      case "hosts": el.innerHTML = (DATA.hosts || []).filter(h => h.logo).map(hostLogo).join(""); break;
+      case "gallery": el.innerHTML = (DATA.gallery || []).map(galleryItem).join(""); break;
+      case "testimonials": el.innerHTML = (DATA.testimonials || []).filter(ofLang).map(testimonialItem).join(""); break;
       case "talks":
         el.innerHTML = (DATA.talks || []).filter(ofLang).slice().sort((a, b) => b.sortDate.localeCompare(a.sortDate)).slice(0, limit).map(talkCard).join("");
         break;
     }
   });
+
+  // ---------- הגדלת תמונה מהגלריה ----------
+  const shots = DATA.gallery || [];
+  if (document.querySelector(".shot-open")) {
+    const dlg = document.createElement("dialog");
+    dlg.className = "lightbox";
+    dlg.innerHTML = `<figure><img alt=""><figcaption></figcaption></figure>
+      <button type="button" class="lb-close">${T.close}</button>
+      ${shots.length > 1 ? `<button type="button" class="lb-prev" aria-label="${T.prev}">›</button><button type="button" class="lb-next" aria-label="${T.next}">‹</button>` : ""}`;
+    document.body.appendChild(dlg);
+    const im = dlg.querySelector("img"), cap = dlg.querySelector("figcaption");
+    let cur = 0, opener = null;
+    const show = i => {
+      cur = (i + shots.length) % shots.length;
+      const g = shots[cur];
+      im.src = url(g.src); im.alt = g.alt || ""; cap.textContent = g.event || "";
+    };
+    document.addEventListener("click", e => {
+      const b = e.target.closest(".shot-open");
+      if (b) { opener = b; show(+b.dataset.index); dlg.showModal(); return; }
+      if (e.target === dlg || e.target.closest(".lb-close")) dlg.close();
+      else if (e.target.closest(".lb-prev")) show(cur - 1);
+      else if (e.target.closest(".lb-next")) show(cur + 1);
+    });
+    dlg.addEventListener("keydown", e => {
+      // בעברית החץ השמאלי מתקדם קדימה
+      if (e.key === "ArrowLeft") show(LANG === "he" ? cur + 1 : cur - 1);
+      if (e.key === "ArrowRight") show(LANG === "he" ? cur - 1 : cur + 1);
+    });
+    dlg.addEventListener("close", () => { if (opener) opener.focus(); });
+  }
 
   // סרטון בתוך עמוד מאמר: <div data-video="youtube:ID" data-title="שם הסרטון"></div>
   document.querySelectorAll("[data-video]").forEach(el => {

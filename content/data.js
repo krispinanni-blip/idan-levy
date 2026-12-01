@@ -133,5 +133,36 @@ window.SITE_DATA = {
       dateLabel: "יולי 2026",
       sortDate: "2026-07-01"
     }
-  ]
+  ],
+
+  /*
+    מארחי הרצאות וסדנאות: רצועת לוגואים בתחתית עמוד "הרצאות וסדנאות".
+    מוצגת רק כשיש לפחות לוגו אחד. הלוגואים מוצגים בגווני אפור ובגובה אחיד.
+    עדיף קובץ PNG או SVG עם רקע שקוף, בתיקייה images/logos/
+    { name: "GAIA Partners", logo: "images/logos/gaia.png", url: "https://..." }   (url אופציונלי)
+  */
+  hosts: [],
+
+  /*
+    גלריית תמונות מהרצאות וסדנאות, בתחתית עמוד "הרצאות וסדנאות".
+    src: נתיב התמונה, alt: תיאור קצר לנגישות, event: שם האירוע (מופיע מתחת לתמונה)
+    w, h: רוחב וגובה התמונה בפיקסלים (שומר על הפרופורציות בזמן הטעינה)
+    credit: קרדיט צילום (אופציונלי)
+  */
+  gallery: [
+    { src: "images/talks/galil-presenting.jpg", w: 1280, h: 853, alt: "עידן לוי מרצה מול מסך המצגת", event: "GAIA Partners, מרכז החדשנות בגליל" },
+    { src: "images/talks/inext-talk.jpg", w: 1600, h: 1200, alt: "עידן לוי מרצה בכיתה מול משתתפי התוכנית", event: "NEXT-Horizon, I‑NEXT Data" },
+    { src: "images/talks/galil-room.jpg", w: 1280, h: 853, alt: "עידן לוי מציג מול משתתפים סביב שולחן הדיונים", event: "GAIA Partners, מרכז החדשנות בגליל" },
+    { src: "images/talks/inext-room.jpg", w: 1600, h: 1200, alt: "משתתפים בכיתת ההרצאה מול המסכים", event: "NEXT-Horizon, I‑NEXT Data" },
+    { src: "images/talks/galil-discussion.jpg", w: 1280, h: 853, alt: "דיון פתוח סביב השולחן אחרי ההרצאה", event: "GAIA Partners, מרכז החדשנות בגליל" },
+    { src: "images/talks/inext-audience.jpg", w: 1600, h: 1200, alt: "עידן לוי משוחח עם הקהל בכיתה", event: "NEXT-Horizon, I‑NEXT Data" },
+    { src: "images/talks/galil-audience.jpg", w: 1280, h: 853, alt: "משתתפים מקשיבים להרצאה", event: "GAIA Partners, מרכז החדשנות בגליל" }
+  ],
+
+  /*
+    חוות דעת והמלצות על הרצאות וסדנאות. האזור מוסתר עד שמוסיפים המלצה ראשונה.
+    רק המלצות אמיתיות, עם אישור לפרסם את השם.
+    { text: "נוסח ההמלצה", name: "שם מלא", role: "תפקיד", org: "ארגון" }
+  */
+  testimonials: []
 };
