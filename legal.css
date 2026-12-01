@@ -19,8 +19,6 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 header{border-bottom:1px solid var(--line);background:var(--paper)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:16px}
 .logo{text-align:start;line-height:1.1;text-decoration:none}
-html[dir="rtl"] .nav{flex-direction:row-reverse}
-html[dir="rtl"] .logo{text-align:left}
 .logo b{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:22px;letter-spacing:.14em;color:var(--navy)}
 .logo span{display:block;font-size:11.5px;letter-spacing:.08em;color:var(--muted)}
 .back{font-size:15.5px;font-weight:400;text-decoration:none;border:1px solid var(--navy);padding:9px 18px}

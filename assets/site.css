@@ -50,14 +50,13 @@ strong,b{font-weight:500}
 
 /* כותרת עליונה */
 header.site{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px;position:relative}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:48px;position:relative}
 .logo{text-align:start;line-height:1.15;flex-shrink:0}
-/* בעברית: הלוגו באנגלית בצד שמאל והתפריט בעברית בצד ימין */
-html[dir="rtl"] .nav{flex-direction:row-reverse}
-html[dir="rtl"] .logo{text-align:left}
 .logo b{display:block;font-family:var(--f-latin);font-weight:500;font-size:22px;letter-spacing:.14em;color:var(--ink)}
 .logo span{display:block;font-size:11.5px;font-weight:400;letter-spacing:.08em;color:var(--muted)}
-.nav ul{display:flex;list-style:none;gap:26px;font-size:15.5px;font-weight:400;align-items:center}
+.nav ul{display:flex;flex:1;list-style:none;gap:26px;font-size:15.5px;font-weight:400;align-items:center;line-height:1.4}
+/* כפתור יצירת קשר נדחק לקצה השני של הפס */
+.nav ul .nav-small{margin-inline-start:auto}
 .nav ul a{padding:6px 0;border-bottom:1px solid transparent;transition:color .15s}
 .nav ul a:hover{color:var(--blue)}
 .nav ul a[aria-current="page"]{border-bottom-color:var(--gold);font-weight:500}
@@ -319,10 +318,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .items{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nav ul{display:none}
   .menu-btn{display:block}
-  .nav ul.open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:100%;right:calc(-1 * var(--gutter));left:calc(-1 * var(--gutter));background:var(--cream);border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:100%;right:0;left:0;background:var(--cream);border-bottom:1px solid var(--line)}
   .nav ul.open a{display:block;padding:15px var(--gutter);border-top:1px solid var(--line);border-bottom:0}
   .nav ul.open .nav-small a{border:0;border-top:1px solid var(--line);padding:15px var(--gutter);font-size:15.5px}
   .nav ul.open a[aria-current="page"]{background:var(--sand)}
+  .nav ul.open .nav-small{margin-inline-start:0}
   .hero{grid-template-columns:minmax(0,1fr) 44%}
   .hero-text{padding:64px 36px;padding-inline-start:var(--gutter)}
 }
