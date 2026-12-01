@@ -309,9 +309,9 @@ footer.site{background:var(--ink);color:rgba(255,255,255,.8);font-size:15px;padd
 
 /* מארחי הרצאות: רצועת לוגואים בגווני אפור */
 .hosts{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:36px 56px;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.hosts li{display:flex;align-items:center;height:44px}
+.hosts li{display:flex;align-items:center;height:52px}
 .hosts a{display:flex;align-items:center;height:100%}
-.hosts img{height:100%;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:opacity .15s,filter .15s}
+.hosts img{height:100%;width:auto;max-width:170px;object-fit:contain;filter:grayscale(1);opacity:.75;mix-blend-mode:multiply;transition:opacity .15s,filter .15s}
 .hosts a:hover img,.hosts a:focus-visible img{filter:none;opacity:1}
 
 /* גלריה: שומרת על הפרופורציות המקוריות */

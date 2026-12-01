@@ -141,7 +141,12 @@ window.SITE_DATA = {
     עדיף קובץ PNG או SVG עם רקע שקוף, בתיקייה images/logos/
     { name: "GAIA Partners", logo: "images/logos/gaia.png", url: "https://..." }   (url אופציונלי)
   */
-  hosts: [],
+  hosts: [
+    { name: "I‑NEXT", logo: "images/logos/inext.png" },
+    { name: "DAROM Innovation Center", logo: "images/logos/darom.png" },
+    { name: "GAIA Partners", logo: "images/logos/gaia.png" },
+    { name: "להב פיתוח מנהלים, הפקולטה לניהול ע״ש קולר, אוניברסיטת תל אביב", logo: "images/logos/lahav-tau.png" }
+  ],
 
   /*
     גלריית תמונות מהרצאות וסדנאות, בתחתית עמוד "הרצאות וסדנאות".
