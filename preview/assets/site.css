@@ -68,7 +68,6 @@ header.site{position:sticky;top:0;z-index:20;background:var(--cream);border-bott
 .hero{padding:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);background:var(--blue);color:var(--on-blue);min-height:500px}
 .hero-text{display:flex;align-items:center;padding:56px 56px;padding-inline-start:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)))}
 .hero-inner{max-width:640px}
-.hero-eyebrow{font:500 13px/1.4 var(--f-body);letter-spacing:.14em;color:var(--gold);margin-bottom:18px;direction:ltr;text-align:right}
 .hero-copy p{font-size:17px;line-height:1.75;color:var(--on-blue-soft);margin-bottom:12px;max-width:560px}
 .hero-copy-m{display:none}
 .hero .cta-row{margin-top:26px}
@@ -404,7 +403,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .logo b{font-size:19px;letter-spacing:.12em}
   .logo span{font-size:10.5px;letter-spacing:.04em}
   .hero h1{font-size:clamp(29px,8.4vw,34px)}
-  .hero-eyebrow{font-size:10.5px;letter-spacing:.06em}
   .cta-row .btn{width:100%}
   .prose{font-size:18px}
   .card.feature{padding:30px 22px}
@@ -442,3 +440,36 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .ph-text,.ph-photo,.ph-cta{grid-column:1;grid-row:auto}
   .ph-photo{margin:20px auto 4px;width:82%;max-width:340px}
 }
+
+/* מיתוג מעל התמונה בדף הבית */
+.hero-brand{position:absolute;top:0;left:0;right:0;z-index:1;padding:34px 20px 0;text-align:center;direction:ltr}
+.hero-brand b{display:block;font:600 22px/1.2 var(--f-body);letter-spacing:.2em;color:var(--blue)}
+.hero-brand span{display:block;margin-top:8px;font:400 12.5px/1.4 var(--f-body);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+@media (max-width:900px){
+  .hero-brand{position:static;padding:0 12px 18px}
+  .hero-brand b{font-size:19px}
+  .hero-brand span{font-size:11px;letter-spacing:.1em}
+  .hero-photo{padding-top:26px}
+}
+
+/* אזור חזון בדף הבית */
+.vision-text{max-width:760px;margin-bottom:44px}
+.vision-text p{font-size:18px}
+.home-vision + .home-articles{border-top:0;padding-top:8px}
+.home-vision .areas{margin-bottom:0}
+
+/* כרטיסיות מאמרים */
+.item[data-type="article"]{position:relative;background:#fff;border:1px solid var(--line);padding:28px 28px 24px;gap:12px;transition:border-color .2s,box-shadow .2s}
+.item[data-type="article"]:hover,.item[data-type="article"]:focus-within{border-color:var(--gold);box-shadow:0 8px 24px rgba(15,31,56,.07)}
+.item[data-type="article"] .meta{font-size:13px;letter-spacing:.02em}
+.item[data-type="article"] .meta .type{color:#9a7b2f;font-weight:500}
+.item[data-type="article"] h3{font-size:21px;color:var(--ink)}
+.item[data-type="article"] h3 a::after{content:"";position:absolute;inset:0}
+.item[data-type="article"] p:not(.meta){font-size:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.item[data-type="article"] .text-link{margin-top:auto;padding-top:6px;position:relative}
+
+.compare p+p{margin-top:12px}
+.note-box{margin:36px 0;padding:26px 30px;background:var(--sand);border-inline-start:3px solid var(--gold)}
+.note-box h3{font-size:21px;margin-bottom:12px}
+.note-box p{margin:0 0 10px;font-size:17.5px}
+.note-box p:last-child{margin-bottom:0}
