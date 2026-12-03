@@ -337,7 +337,7 @@
       </div>`;
     }
     if (items.length >= 6) {
-      html += `<label class="field search"><span class="sr-only">חיפוש בספרייה</span><input id="library-search" type="search" placeholder="חיפוש בספרייה" autocomplete="off"></label>`;
+      html += `<label class="field search"><span class="sr-only">חיפוש</span><input id="library-search" type="search" placeholder="חיפוש" autocomplete="off"></label>`;
     }
     if (html && controls) controls.innerHTML = html; else if (controls) controls.hidden = true;
 

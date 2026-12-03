@@ -65,15 +65,18 @@ header.site{position:sticky;top:0;z-index:20;background:var(--cream);border-bott
 .menu-btn{display:none;background:none;border:1px solid var(--ink);color:var(--ink);font:500 15px var(--f-body);padding:9px 16px;cursor:pointer}
 
 /* פתיח דף הבית */
-.hero{padding:0;display:grid;grid-template-columns:minmax(0,1fr) 46%;background:var(--blue);color:var(--on-blue);min-height:clamp(560px,calc(100vh - 80px),780px)}
-.hero-text{display:flex;align-items:center;padding:80px 56px;padding-inline-start:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)))}
-.hero-inner{max-width:600px}
-.hero h1{color:var(--on-blue);font-size:clamp(40px,4.8vw,72px);line-height:1.12;margin-bottom:28px}
+.hero{padding:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);background:var(--blue);color:var(--on-blue);min-height:500px}
+.hero-text{display:flex;align-items:center;padding:56px 56px;padding-inline-start:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)))}
+.hero-inner{max-width:640px}
+.hero-eyebrow{font:500 13px/1.4 var(--f-body);letter-spacing:.14em;color:var(--gold);margin-bottom:18px;direction:ltr;text-align:right}
+.hero-copy p{font-size:17px;line-height:1.75;color:var(--on-blue-soft);margin-bottom:12px;max-width:560px}
+.hero-copy-m{display:none}
+.hero .cta-row{margin-top:26px}
+.hero h1{color:var(--on-blue);font-size:clamp(32px,3.3vw,42px);line-height:1.2;margin-bottom:22px;max-width:560px}
 .hero h1 em{font-style:normal;color:var(--gold);white-space:nowrap}
 .hero h1::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin-top:30px}
-.hero .lead{font-size:clamp(18px,1.5vw,21px);line-height:1.7;color:var(--on-blue-soft);max-width:520px;margin-bottom:38px}
-.hero-photo{position:relative;background:var(--ink);overflow:hidden}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.hero-photo{position:relative;background:#fff;overflow:hidden}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
 
 /* פתיח עמודים פנימיים */
 .page-hero{background:var(--sand);padding:84px 0 72px;border-bottom:1px solid var(--line)}
@@ -372,9 +375,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .library-controls,.field,.field input,.field select{width:100%}
   .field input{min-width:0}
   .hero{grid-template-columns:1fr;min-height:0}
-  .hero-text{padding:52px var(--gutter) 44px}
-  .hero-photo{aspect-ratio:4/5;max-height:78vh}
-  .hero-photo img{object-position:center 18%}
+  .hero-text{padding:36px var(--gutter) 32px}
+  .hero-copy-d{display:none}
+  .hero-copy-m{display:block}
+  .hero-copy p{font-size:16px}
+  .hero-photo{background:#fff;padding:28px 0 0}
+  .hero-photo img{position:static;width:80%;max-width:340px;height:auto;margin:0 auto}
   .readiness-grid,.about-grid,.guide-grid{grid-template-columns:1fr;gap:40px}
   .portrait{max-width:340px;width:100%}
   .about-grid .portrait{position:static}
@@ -397,7 +403,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .nav{height:68px}
   .logo b{font-size:19px;letter-spacing:.12em}
   .logo span{font-size:10.5px;letter-spacing:.04em}
-  .hero h1{font-size:clamp(36px,10.4vw,44px)}
+  .hero h1{font-size:clamp(29px,8.4vw,34px)}
   .cta-row .btn{width:100%}
   .prose{font-size:18px}
   .card.feature{padding:30px 22px}
@@ -409,3 +415,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .review-note{background:var(--sand);border-inline-start:3px solid var(--gold);padding:14px 18px;font-size:16px;color:var(--ink)}
 .home-articles .sec-head{margin-bottom:40px}
 .more-link{margin-top:40px}
+
+/* דף הבית */
+.home-sec{padding:72px 0;border-top:1px solid var(--line)}
+.hero + .home-sec{border-top:0}
+.home-sec h2{font-size:clamp(28px,3vw,40px);margin-bottom:20px}
+.home-sec p{margin-bottom:18px}
+.home-sec .sec-head{max-width:760px;margin-bottom:36px}
+.home-sec .sec-head p{font-size:18px;color:var(--muted)}
+.home-note{font-size:16.5px;color:var(--muted);margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.areas .card p{max-width:480px}
+.soon{margin-top:auto;font-size:15px;color:var(--muted)}
+.talks-line{margin-top:40px;font-size:16.5px;color:var(--muted)}
+.talks-line .text-link{margin-inline-end:10px}
+@media(max-width:640px){.home-sec{padding:52px 0}}
