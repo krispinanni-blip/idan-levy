@@ -404,6 +404,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .logo b{font-size:19px;letter-spacing:.12em}
   .logo span{font-size:10.5px;letter-spacing:.04em}
   .hero h1{font-size:clamp(29px,8.4vw,34px)}
+  .hero-eyebrow{font-size:10.5px;letter-spacing:.06em}
   .cta-row .btn{width:100%}
   .prose{font-size:18px}
   .card.feature{padding:30px 22px}
