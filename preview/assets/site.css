@@ -430,3 +430,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .talks-line{margin-top:40px;font-size:16.5px;color:var(--muted)}
 .talks-line .text-link{margin-inline-end:10px}
 @media(max-width:640px){.home-sec{padding:52px 0}}
+
+/* speaking hero with photo */
+.ph-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:56px;align-items:center}
+.ph-text{grid-column:1;grid-row:1}
+.ph-cta{grid-column:1;grid-row:2}
+.ph-photo{grid-column:2;grid-row:1 / span 2;margin:0}
+.ph-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 18%;height:auto}
+@media (max-width:860px){
+  .ph-grid{grid-template-columns:1fr;column-gap:0}
+  .ph-text,.ph-photo,.ph-cta{grid-column:1;grid-row:auto}
+  .ph-photo{margin:20px auto 4px;width:82%;max-width:340px}
+}
