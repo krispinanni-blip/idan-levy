@@ -545,3 +545,4 @@ ul.two-col li{break-inside:avoid;margin-bottom:12px;max-width:none}
 .testimonial blockquote{font-size:22px}
 .testimonial .pending{display:block;font-style:normal;font-size:13.5px;color:#9a7b2f;margin-top:8px}
 .prose > .guide-sec{max-width:none}
+.testimonial audio{display:block;width:100%;max-width:420px;margin-top:14px}

@@ -251,7 +251,7 @@
     const who = [t.role, t.org].filter(Boolean).map(esc).join(", ");
     return `<figure class="testimonial">
       <blockquote>${esc(t.text)}</blockquote>
-      <figcaption><b>${esc(t.name)}</b>${who ? `<span>${who}</span>` : ""}${t.pending ? `<em class="pending">${esc(t.pending)}</em>` : ""}</figcaption>
+      <figcaption><b>${esc(t.name)}</b>${who ? `<span>${who}</span>` : ""}${t.audio ? `<audio controls preload="none" src="${url(t.audio)}" aria-label="האזנה למשוב"></audio>` : ""}${t.pending ? `<em class="pending">${esc(t.pending)}</em>` : ""}</figcaption>
     </figure>`;
   }
 
