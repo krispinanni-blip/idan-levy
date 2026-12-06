@@ -240,7 +240,7 @@
     return `<li>${h.url ? `<a href="${esc(h.url)}" target="_blank" rel="noopener">${img}</a>` : img}</li>`;
   }
   function galleryItem(g, i) {
-    return `<figure class="shot">
+    return `<figure class="shot${g.fit ? " fit-" + g.fit : ""}">
       <button type="button" class="shot-open" data-index="${i}" aria-label="${T.enlarge}: ${esc(g.alt)}">
         <img src="${url(g.src)}" alt="${esc(g.alt)}" loading="lazy"${g.w ? ` width="${g.w}" height="${g.h}"` : ""}>
       </button>
@@ -251,7 +251,7 @@
     const who = [t.role, t.org].filter(Boolean).map(esc).join(", ");
     return `<figure class="testimonial">
       <blockquote>${esc(t.text)}</blockquote>
-      <figcaption><b>${esc(t.name)}</b>${who ? `<span>${who}</span>` : ""}</figcaption>
+      <figcaption><b>${esc(t.name)}</b>${who ? `<span>${who}</span>` : ""}${t.pending ? `<em class="pending">${esc(t.pending)}</em>` : ""}</figcaption>
     </figure>`;
   }
 
@@ -314,7 +314,10 @@
   if (lib) {
     const items = library();
     const cards = [...lib.querySelectorAll(".item")];
-    const text = items.map(a => [a.title, a.excerpt, (a.topics || []).map(t => TOPICS[t]).join(" "), T.types[a.type]].join(" ").toLowerCase());
+    const SI = window.SEARCH_INDEX || {};
+    const text = items.map(a => [a.title, a.excerpt, (a.topics || []).map(t => TOPICS[t]).join(" "), T.types[a.type], SI[a.url] || ""].join(" ").toLowerCase());
+    const PAGE = 12; let limit = PAGE;
+    const more = document.getElementById("library-more");
     const types = [...new Set(items.map(a => a.type || "article"))];
     const topics = [...new Set(items.flatMap(a => a.topics || []))].filter(t => TOPICS[t]);
     const params = new URLSearchParams(location.search);
@@ -345,14 +348,16 @@
     if (search) search.value = state.q;
 
     function apply(push) {
-      let n = 0;
+      let n = 0, shown = 0;
       cards.forEach((c, i) => {
         const a = items[i];
         const ok = (!state.type || (a.type || "article") === state.type)
           && (!state.topic || (a.topics || []).includes(state.topic))
           && (!state.q || text[i].includes(state.q.toLowerCase()));
-        c.hidden = !ok; if (ok) n++;
+        if (ok) n++;
+        c.hidden = !(ok && shown < limit); if (!c.hidden) shown++;
       });
+      if (more) more.hidden = shown >= n;
       controls && controls.querySelectorAll("[data-type]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.type === state.type)));
       controls && controls.querySelectorAll("[data-topic]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.topic === state.topic)));
       if (count) count.textContent = T.results(n, types.length === 1 && types[0] === "article");
@@ -363,12 +368,14 @@
         history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
       }
     }
+    more && more.addEventListener("click", () => { limit += PAGE; apply(false); });
     controls && controls.addEventListener("click", e => {
       const b = e.target.closest("[data-type],[data-topic]"); if (!b) return;
+      limit = PAGE;
       if (b.hasAttribute("data-topic")) state.topic = b.dataset.topic; else state.type = b.dataset.type;
       apply(true);
     });
-    search && search.addEventListener("input", () => { state.q = search.value.trim(); apply(true); });
+    search && search.addEventListener("input", () => { state.q = search.value.trim(); limit = PAGE; apply(true); });
     apply(false);
   }
 })();

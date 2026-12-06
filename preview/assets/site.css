@@ -17,18 +17,18 @@
   --f-head:"Frank Ruhl Libre",serif;
   --f-body:"Heebo",sans-serif;
   --f-latin:"Playfair Display",serif;
-  --max:1180px;
-  --read:720px;
+  --max:1280px;
+  --read:820px;
   --gutter:24px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--f-body);font-weight:300;color:var(--ink);background:var(--cream);line-height:1.8;font-size:18px}
+body{font-family:var(--f-body);font-weight:400;color:var(--ink);background:var(--cream);line-height:1.8;font-size:18px}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
-.narrow{max-width:calc(var(--read) + 2 * var(--gutter))}
+.narrow{max-width:calc(1000px + 2 * var(--gutter))}
 h1,h2,h3{font-family:var(--f-head);font-weight:500;line-height:1.22;color:var(--ink);text-wrap:balance}
 h1{font-weight:400}
 .ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
@@ -473,3 +473,75 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .note-box h3{font-size:21px;margin-bottom:12px}
 .note-box p{margin:0 0 10px;font-size:17.5px}
 .note-box p:last-child{margin-bottom:0}
+
+/* ===== פריסה רחבה ויישור אחיד (RTL) ===== */
+.more-row{text-align:center;margin-top:44px}
+p,li,h1,h2,h3,h4{text-align:start}
+.hero-brand,.stat,.btn,.more-row,.hero-photo{text-align:center}
+.page-hero .wrap.narrow{max-width:var(--max)}
+.page-hero h1,.page-hero p{max-width:900px}
+.prose p,.prose li{line-height:1.85}
+/* מדריך: כותרת בצד, תוכן ברוחב */
+.guide-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:0 64px;padding:56px 0;border-top:1px solid var(--line)}
+.guide-sec:first-child{border-top:0;padding-top:8px}
+.guide-sec > h2{margin:0;padding:0;border:0;font-size:clamp(26px,2.4vw,34px);position:sticky;top:104px;align-self:start}
+.guide-body > *{max-width:860px}
+.guide-body h3{font-size:23px;margin:34px 0 10px}
+.guide-body h3:first-child{margin-top:0}
+.guide-body p{margin-bottom:20px}
+.guide-body .compare{max-width:none}
+.guide-body .compare p{font-size:17.5px}
+@media (max-width:900px){
+  .guide-sec{grid-template-columns:1fr;gap:18px 0;padding:40px 0}
+  .guide-sec > h2{position:static}
+}
+/* מאמר: רוחב קריאה נוח וכותרת רחבה */
+article.prose.narrow{max-width:calc(var(--read) + 2 * var(--gutter))}
+.items{gap:40px 32px}
+.item[data-type="article"] h3{font-size:22px}
+.item[data-type="article"] p:not(.meta){font-size:16.5px;-webkit-line-clamp:5}
+.item[data-type="article"]{min-height:300px}
+
+/* מיתוג מעל התמונה: בתוך הזרימה, לא מעל הפנים בשום רוחב */
+.hero-photo{display:flex;flex-direction:column}
+.hero-brand{position:static;padding:34px 20px 12px;flex:none}
+.hero-brand b{font-size:28px;letter-spacing:.2em}
+.hero-brand span{font-size:13px;margin-top:10px}
+.hero-photo img{position:static;flex:1 1 0;min-height:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+@media (max-width:900px){
+  .hero-brand{padding:0 12px 18px}
+  .hero-brand b{font-size:22px}
+  .hero-brand span{font-size:11.5px}
+  .hero-photo img{flex:none;width:80%;max-width:340px;height:auto;margin:0 auto}
+}
+
+/* עמוד הרצאות */
+.talks-hero .ph-grid{grid-template-columns:minmax(0,2.3fr) minmax(0,.9fr);column-gap:64px;align-items:start}
+.talks-hero .ph-photo{grid-row:1}
+.talks-hero .ph-photo img{aspect-ratio:4/5}
+.talks-hero .ph-text p{max-width:none}
+.talks-hero .sub{font-family:var(--f-head);font-size:clamp(22px,2vw,28px);color:var(--blue);margin:-6px 0 22px}
+.talks-hero .cta-row{margin-top:30px}
+ul.two-col{columns:2;column-gap:48px;list-style:disc}
+ul.two-col li{break-inside:avoid;margin-bottom:12px;max-width:none}
+@media (max-width:900px){ ul.two-col{columns:1} .talks-hero .ph-grid{grid-template-columns:1fr} }
+/* לוגואים: על כל רוחב המקטע, בצבע */
+.hosts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0;border:1px solid var(--line);background:#fff;list-style:none}
+.hosts li{height:150px;display:flex;align-items:center;justify-content:center;padding:26px 30px;border-inline-start:1px solid var(--line)}
+.hosts li:first-child{border-inline-start:0}
+.hosts a{display:flex;align-items:center;justify-content:center;height:100%;width:100%}
+.hosts img{height:100%;width:auto;max-width:100%;max-height:96px;object-fit:contain;filter:none;opacity:1;mix-blend-mode:normal}
+@media (max-width:900px){ .hosts{grid-template-columns:repeat(2,minmax(0,1fr))} .hosts li{height:120px;border-bottom:1px solid var(--line)} .hosts li:nth-child(2n+1){border-inline-start:0} .hosts li:nth-child(2n){border-inline-start:1px solid var(--line)} }
+/* גלריה: גריד מאוזן */
+.shots{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.shot{margin:0;break-inside:auto}
+.shot-open{aspect-ratio:4/3;overflow:hidden}
+.shot-open img{width:100%;height:100%;object-fit:cover}
+.shot.fit-contain .shot-open{background:#121212}
+.shot.fit-contain .shot-open img{object-fit:contain}
+@media (max-width:900px){ .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} }
+@media (max-width:520px){ .shots{grid-template-columns:1fr} }
+.testimonials{gap:40px 64px}
+.testimonial blockquote{font-size:22px}
+.testimonial .pending{display:block;font-style:normal;font-size:13.5px;color:#9a7b2f;margin-top:8px}
+.prose > .guide-sec{max-width:none}
