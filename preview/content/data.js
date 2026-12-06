@@ -218,6 +218,7 @@ window.SITE_DATA = {
     { src: "images/talks/galil-presenting.jpg", w: 1280, h: 853, alt: "עידן לוי מרצה מול מסך המצגת", event: "GAIA Partners – מרכז החדשנות בגליל" },
     { src: "images/talks/inext-talk.jpg", w: 1600, h: 1200, alt: "עידן לוי מרצה בכיתה מול משתתפי התוכנית", event: "NEXT-Horizon / I‑NEXT" },
     { src: "images/talks/galil-room.jpg", w: 1280, h: 853, alt: "עידן לוי מציג מול משתתפים סביב שולחן הדיונים", event: "GAIA Partners – מרכז החדשנות בגליל" },
+    { src: "images/talks/lahav-webinar.webp", w: 1200, h: 454, alt: "וובינר במסגרת להב, אוניברסיטת תל אביב", event: "להב – אוניברסיטת תל אביב" },
     { src: "images/talks/darom-webinar.webp", w: 968, h: 1304, alt: "וובינר במסגרת מרכז החדשנות דרום", event: "מרכז החדשנות דרום", fit: "contain" },
     { src: "images/talks/inext-room.jpg", w: 1600, h: 1200, alt: "משתתפים בכיתת ההרצאה מול המסכים", event: "NEXT-Horizon / I‑NEXT" },
     { src: "images/talks/galil-discussion.jpg", w: 1280, h: 853, alt: "דיון פתוח סביב השולחן אחרי ההרצאה", event: "GAIA Partners – מרכז החדשנות בגליל" },
