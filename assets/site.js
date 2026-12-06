@@ -18,7 +18,7 @@
       homeLabel: "Idan Levy, לעמוד הבית",
       types: { article: "מאמר", analysis: "ניתוח", video: "סרטון", interview: "ראיון", podcast: "פודקאסט", guide: "מדריך" },
       typesPlural: { article: "מאמרים", analysis: "ניתוחים", video: "סרטונים", interview: "ראיונות", podcast: "פודקאסטים", guide: "מדריכים" },
-      read: "לקריאה", watch: "לצפייה", listen: "להאזנה", open: "לפרטים",
+      read: "לקריאה", readArticle: "לקריאת המאמר", watch: "לצפייה", listen: "להאזנה", open: "לפרטים",
       play: "הפעלת הסרטון",
       enlarge: "הגדלת התמונה", close: "סגירה", prev: "התמונה הקודמת", next: "התמונה הבאה",
       online: "מקוון",
@@ -26,7 +26,7 @@
       talkLink: "לפרטים על האירוע",
       photo: "צילום",
       all: "הכול", allTopics: "כל הנושאים",
-      results: n => n === 1 ? "פריט אחד" : `${n} פריטים`,
+      results: (n, art) => art ? (n === 1 ? "מאמר אחד" : `${n} מאמרים`) : (n === 1 ? "פריט אחד" : `${n} פריטים`),
       noResults: "לא נמצאו פריטים מתאימים. אפשר לנקות את הסינון ולנסות שוב.",
       disclaimer: "התוכן באתר והליווי המקצועי אינם מהווים ייעוץ השקעות, שיווק השקעות או הצעה לגיוס הון.",
       a11y: "הצהרת נגישות", privacy: "מדיניות פרטיות",
@@ -42,7 +42,7 @@
     he: [
       { id: "home", href: "index.html", label: "בית", footerOnly: true },
       { id: "family-office", href: "family-office.html", label: "עולם הפמילי אופיס" },
-      { id: "library", href: "library.html", label: "ספריית תוכן", requires: "library" },
+      { id: "library", href: "library.html", label: "מאמרים ותובנות", requires: "library" },
       { id: "events", href: "events.html", label: "אירועים", requires: "events" },
       { id: "speaking", href: "speaking.html", label: "הרצאות וסדנאות" },
       { id: "readiness", href: "readiness.html", label: "ליווי לחברות" },
@@ -60,10 +60,13 @@
   (DATA.topics || []).forEach(t => { TOPICS[t.id] = t[LANG] || t.he || t.id; });
 
   function library() {
+    // draft: true = טיוטה מוסתרת. בלי תאריך, הסדר נקבע לפי order (לא ממציאים תאריכים)
     return (DATA.library || []).concat(DATA.articles || [])   // articles = שם ישן, נתמך
-      .filter(ofLang)
-      .slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      .filter(ofLang).filter(a => !a.draft)
+      .slice().sort((a, b) => (a.date && b.date && a.date !== b.date) ? b.date.localeCompare(a.date) : (a.order ?? 999) - (b.order ?? 999));
   }
+  // מאמרים נבחרים: שדה מספרי (home / fo) קובע אילו מופיעים ובאיזה סדר
+  const featured = k => library().filter(a => a[k]).sort((a, b) => a[k] - b[k]);
   function upcomingEvents() {
     const today = new Date(); today.setHours(0, 0, 0, 0);
     return (DATA.events || []).filter(ofLang)
@@ -72,6 +75,8 @@
   }
   const has = {
     library: library().length > 0,
+    featuredHome: featured("home").length > 0,
+    featuredFo: featured("fo").length > 0,
     events: upcomingEvents().length > 0,
     hosts: (DATA.hosts || []).some(h => h.logo),
     gallery: (DATA.gallery || []).length > 0,
@@ -191,12 +196,12 @@
     return `<article class="item" data-type="${esc(a.type || "article")}" data-topics="${esc((a.topics || []).join(" "))}">
       ${media}
       <div class="item-body">
-        <p class="meta"><span class="type">${T.types[a.type] || T.types.article}</span>${a.date ? ` · ${fmtDate(a.date)}` : ""}${a.duration ? ` · ${esc(a.duration)}` : ""}</p>
+        <p class="meta"><span class="type">${a.type === "article" && topics.length ? esc(topics[0]) : (T.types[a.type] || T.types.article)}</span>${a.date ? ` · ${fmtDate(a.date)}` : ""}${a.duration ? ` · ${esc(a.duration)}` : ""}</p>
         <h3>${href ? `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(a.title)}</a>` : esc(a.title)}</h3>
         ${a.excerpt ? `<p>${esc(a.excerpt)}</p>` : ""}
-        ${topics.length ? `<p class="topics">${topics.map(esc).join(" · ")}</p>` : ""}
+        ${topics.length && a.type !== "article" ? `<p class="topics">${topics.map(esc).join(" · ")}</p>` : ""}
         ${a.type === "podcast" && a.audio ? `<audio controls preload="none" src="${url(a.audio)}"></audio>` : ""}
-        ${href ? `<a class="text-link" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${action}</a>` : ""}
+        ${href ? `<a class="text-link" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${a.type === "article" ? T.readArticle : action}</a>` : ""}
       </div>
     </article>`;
   }
@@ -235,7 +240,7 @@
     return `<li>${h.url ? `<a href="${esc(h.url)}" target="_blank" rel="noopener">${img}</a>` : img}</li>`;
   }
   function galleryItem(g, i) {
-    return `<figure class="shot">
+    return `<figure class="shot${g.fit ? " fit-" + g.fit : ""}">
       <button type="button" class="shot-open" data-index="${i}" aria-label="${T.enlarge}: ${esc(g.alt)}">
         <img src="${url(g.src)}" alt="${esc(g.alt)}" loading="lazy"${g.w ? ` width="${g.w}" height="${g.h}"` : ""}>
       </button>
@@ -246,7 +251,7 @@
     const who = [t.role, t.org].filter(Boolean).map(esc).join(", ");
     return `<figure class="testimonial">
       <blockquote>${esc(t.text)}</blockquote>
-      <figcaption><b>${esc(t.name)}</b>${who ? `<span>${who}</span>` : ""}</figcaption>
+      <figcaption><b>${esc(t.name)}</b>${who ? `<span>${who}</span>` : ""}${t.audio ? `<audio controls preload="none" src="${url(t.audio)}" aria-label="האזנה למשוב"></audio>` : ""}${t.pending ? `<em class="pending">${esc(t.pending)}</em>` : ""}</figcaption>
     </figure>`;
   }
 
@@ -255,6 +260,8 @@
     switch (el.dataset.render) {
       case "latest":
       case "library": el.innerHTML = library().slice(0, limit).map(itemCard).join(""); break;
+      case "featured-home": el.innerHTML = featured("home").slice(0, limit).map(itemCard).join(""); break;
+      case "featured-fo": el.innerHTML = featured("fo").slice(0, limit).map(itemCard).join(""); break;
       case "events": el.innerHTML = upcomingEvents().slice(0, limit).map(eventRow).join(""); break;
       case "hosts": el.innerHTML = (DATA.hosts || []).filter(h => h.logo).map(hostLogo).join(""); break;
       case "gallery": el.innerHTML = (DATA.gallery || []).map(galleryItem).join(""); break;
@@ -307,7 +314,10 @@
   if (lib) {
     const items = library();
     const cards = [...lib.querySelectorAll(".item")];
-    const text = items.map(a => [a.title, a.excerpt, (a.topics || []).map(t => TOPICS[t]).join(" "), T.types[a.type]].join(" ").toLowerCase());
+    const SI = window.SEARCH_INDEX || {};
+    const text = items.map(a => [a.title, a.excerpt, (a.topics || []).map(t => TOPICS[t]).join(" "), T.types[a.type], SI[a.url] || ""].join(" ").toLowerCase());
+    const PAGE = 12; let limit = PAGE;
+    const more = document.getElementById("library-more");
     const types = [...new Set(items.map(a => a.type || "article"))];
     const topics = [...new Set(items.flatMap(a => a.topics || []))].filter(t => TOPICS[t]);
     const params = new URLSearchParams(location.search);
@@ -324,31 +334,33 @@
       </div>`;
     }
     if (topics.length > 1) {
-      html += `<label class="field"><span class="sr-only">נושא</span><select id="topic-filter">
-        <option value="">${T.allTopics}</option>
-        ${topics.map(t => `<option value="${esc(t)}">${esc(TOPICS[t])}</option>`).join("")}
-      </select></label>`;
+      html += `<div class="chips" role="group" aria-label="קטגוריה">
+        <button type="button" data-topic="">${T.all}</button>
+        ${topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(TOPICS[t])}</button>`).join("")}
+      </div>`;
     }
     if (items.length >= 6) {
-      html += `<label class="field search"><span class="sr-only">חיפוש בספרייה</span><input id="library-search" type="search" placeholder="חיפוש בספרייה" autocomplete="off"></label>`;
+      html += `<label class="field search"><span class="sr-only">חיפוש</span><input id="library-search" type="search" placeholder="חיפוש" autocomplete="off"></label>`;
     }
     if (html && controls) controls.innerHTML = html; else if (controls) controls.hidden = true;
 
-    const sel = document.getElementById("topic-filter"), search = document.getElementById("library-search");
-    if (sel) sel.value = state.topic;
+    const search = document.getElementById("library-search");
     if (search) search.value = state.q;
 
     function apply(push) {
-      let n = 0;
+      let n = 0, shown = 0;
       cards.forEach((c, i) => {
         const a = items[i];
         const ok = (!state.type || (a.type || "article") === state.type)
           && (!state.topic || (a.topics || []).includes(state.topic))
           && (!state.q || text[i].includes(state.q.toLowerCase()));
-        c.hidden = !ok; if (ok) n++;
+        if (ok) n++;
+        c.hidden = !(ok && shown < limit); if (!c.hidden) shown++;
       });
+      if (more) more.hidden = shown >= n;
       controls && controls.querySelectorAll("[data-type]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.type === state.type)));
-      if (count) count.textContent = T.results(n);
+      controls && controls.querySelectorAll("[data-topic]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.topic === state.topic)));
+      if (count) count.textContent = T.results(n, types.length === 1 && types[0] === "article");
       if (none) none.hidden = n > 0;
       if (push) {
         const p = new URLSearchParams();
@@ -356,12 +368,14 @@
         history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
       }
     }
+    more && more.addEventListener("click", () => { limit += PAGE; apply(false); });
     controls && controls.addEventListener("click", e => {
-      const b = e.target.closest("[data-type]"); if (!b) return;
-      state.type = b.dataset.type; apply(true);
+      const b = e.target.closest("[data-type],[data-topic]"); if (!b) return;
+      limit = PAGE;
+      if (b.hasAttribute("data-topic")) state.topic = b.dataset.topic; else state.type = b.dataset.type;
+      apply(true);
     });
-    sel && sel.addEventListener("change", () => { state.topic = sel.value; apply(true); });
-    search && search.addEventListener("input", () => { state.q = search.value.trim(); apply(true); });
+    search && search.addEventListener("input", () => { state.q = search.value.trim(); limit = PAGE; apply(true); });
     apply(false);
   }
 })();

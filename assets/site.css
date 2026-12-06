@@ -17,18 +17,18 @@
   --f-head:"Frank Ruhl Libre",serif;
   --f-body:"Heebo",sans-serif;
   --f-latin:"Playfair Display",serif;
-  --max:1180px;
-  --read:720px;
+  --max:1280px;
+  --read:820px;
   --gutter:24px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--f-body);font-weight:300;color:var(--ink);background:var(--cream);line-height:1.8;font-size:18px}
+body{font-family:var(--f-body);font-weight:400;color:var(--ink);background:var(--cream);line-height:1.8;font-size:18px}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
-.narrow{max-width:calc(var(--read) + 2 * var(--gutter))}
+.narrow{max-width:calc(1000px + 2 * var(--gutter))}
 h1,h2,h3{font-family:var(--f-head);font-weight:500;line-height:1.22;color:var(--ink);text-wrap:balance}
 h1{font-weight:400}
 .ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
@@ -65,15 +65,17 @@ header.site{position:sticky;top:0;z-index:20;background:var(--cream);border-bott
 .menu-btn{display:none;background:none;border:1px solid var(--ink);color:var(--ink);font:500 15px var(--f-body);padding:9px 16px;cursor:pointer}
 
 /* פתיח דף הבית */
-.hero{padding:0;display:grid;grid-template-columns:minmax(0,1fr) 46%;background:var(--blue);color:var(--on-blue);min-height:clamp(560px,calc(100vh - 80px),780px)}
-.hero-text{display:flex;align-items:center;padding:80px 56px;padding-inline-start:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)))}
-.hero-inner{max-width:600px}
-.hero h1{color:var(--on-blue);font-size:clamp(40px,4.8vw,72px);line-height:1.12;margin-bottom:28px}
+.hero{padding:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);background:var(--blue);color:var(--on-blue);min-height:500px}
+.hero-text{display:flex;align-items:center;padding:56px 56px;padding-inline-start:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)))}
+.hero-inner{max-width:640px}
+.hero-copy p{font-size:17px;line-height:1.75;color:var(--on-blue-soft);margin-bottom:12px;max-width:560px}
+.hero-copy-m{display:none}
+.hero .cta-row{margin-top:26px}
+.hero h1{color:var(--on-blue);font-size:clamp(32px,3.3vw,42px);line-height:1.2;margin-bottom:22px;max-width:560px}
 .hero h1 em{font-style:normal;color:var(--gold);white-space:nowrap}
 .hero h1::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin-top:30px}
-.hero .lead{font-size:clamp(18px,1.5vw,21px);line-height:1.7;color:var(--on-blue-soft);max-width:520px;margin-bottom:38px}
-.hero-photo{position:relative;background:var(--ink);overflow:hidden}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.hero-photo{position:relative;background:#fff;overflow:hidden}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
 
 /* פתיח עמודים פנימיים */
 .page-hero{background:var(--sand);padding:84px 0 72px;border-bottom:1px solid var(--line)}
@@ -265,6 +267,7 @@ footer.site{background:var(--ink);color:rgba(255,255,255,.8);font-size:15px;padd
 
 /* ספריית תוכן ופריטים */
 .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px}
+.items-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}
 .item{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:24px}
 .item .media,.item .video{position:relative;display:block;aspect-ratio:16/9;background:var(--ink);overflow:hidden}
 .item .media img{width:100%;height:100%;object-fit:cover}
@@ -336,7 +339,7 @@ footer.site{background:var(--ink);color:rgba(255,255,255,.8);font-size:15px;padd
 /* חוות דעת */
 .testimonials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
 .testimonial{margin:0;padding-inline-start:24px;border-inline-start:1px solid var(--gold)}
-.testimonial blockquote{font-family:var(--f-head);font-size:20px;line-height:1.65;color:var(--ink);margin-bottom:14px}
+.testimonial blockquote{font-family:var(--f-head);font-size:20px;line-height:1.65;color:var(--ink);margin-bottom:14px;white-space:pre-line}
 .testimonial figcaption b{display:block;font-weight:500}
 .testimonial figcaption span{font-size:15px;color:var(--muted)}
 
@@ -371,9 +374,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .library-controls,.field,.field input,.field select{width:100%}
   .field input{min-width:0}
   .hero{grid-template-columns:1fr;min-height:0}
-  .hero-text{padding:52px var(--gutter) 44px}
-  .hero-photo{aspect-ratio:4/5;max-height:78vh}
-  .hero-photo img{object-position:center 18%}
+  .hero-text{padding:36px var(--gutter) 32px}
+  .hero-copy-d{display:none}
+  .hero-copy-m{display:block}
+  .hero-copy p{font-size:16px}
+  .hero-photo{background:#fff;padding:28px 0 0}
+  .hero-photo img{position:static;width:80%;max-width:340px;height:auto;margin:0 auto}
   .readiness-grid,.about-grid,.guide-grid{grid-template-columns:1fr;gap:40px}
   .portrait{max-width:340px;width:100%}
   .about-grid .portrait{position:static}
@@ -396,8 +402,147 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .nav{height:68px}
   .logo b{font-size:19px;letter-spacing:.12em}
   .logo span{font-size:10.5px;letter-spacing:.04em}
-  .hero h1{font-size:clamp(36px,10.4vw,44px)}
+  .hero h1{font-size:clamp(29px,8.4vw,34px)}
   .cta-row .btn{width:100%}
   .prose{font-size:18px}
   .card.feature{padding:30px 22px}
 }
+
+/* מדור מאמרים */
+.sources{list-style:none;margin-inline-start:0!important}
+.sources li{font-size:16.5px;margin-bottom:8px}
+.review-note{background:var(--sand);border-inline-start:3px solid var(--gold);padding:14px 18px;font-size:16px;color:var(--ink)}
+.home-articles .sec-head{margin-bottom:40px}
+.more-link{margin-top:40px}
+
+/* דף הבית */
+.home-sec{padding:72px 0;border-top:1px solid var(--line)}
+.hero + .home-sec{border-top:0}
+.home-sec h2{font-size:clamp(28px,3vw,40px);margin-bottom:20px}
+.home-sec p{margin-bottom:18px}
+.home-sec .sec-head{max-width:760px;margin-bottom:36px}
+.home-sec .sec-head p{font-size:18px;color:var(--muted)}
+.home-note{font-size:16.5px;color:var(--muted);margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.areas .card p{max-width:480px}
+.soon{margin-top:auto;font-size:15px;color:var(--muted)}
+.talks-line{margin-top:40px;font-size:16.5px;color:var(--muted)}
+.talks-line .text-link{margin-inline-end:10px}
+@media(max-width:640px){.home-sec{padding:52px 0}}
+
+/* speaking hero with photo */
+.ph-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:56px;align-items:center}
+.ph-text{grid-column:1;grid-row:1}
+.ph-cta{grid-column:1;grid-row:2}
+.ph-photo{grid-column:2;grid-row:1 / span 2;margin:0}
+.ph-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 18%;height:auto}
+@media (max-width:860px){
+  .ph-grid{grid-template-columns:1fr;column-gap:0}
+  .ph-text,.ph-photo,.ph-cta{grid-column:1;grid-row:auto}
+  .ph-photo{margin:20px auto 4px;width:82%;max-width:340px}
+}
+
+/* מיתוג מעל התמונה בדף הבית */
+.hero-brand{position:absolute;top:0;left:0;right:0;z-index:1;padding:34px 20px 0;text-align:center;direction:ltr}
+.hero-brand b{display:block;font:600 22px/1.2 var(--f-body);letter-spacing:.2em;color:var(--blue)}
+.hero-brand span{display:block;margin-top:8px;font:400 12.5px/1.4 var(--f-body);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+@media (max-width:900px){
+  .hero-brand{position:static;padding:0 12px 18px}
+  .hero-brand b{font-size:19px}
+  .hero-brand span{font-size:11px;letter-spacing:.1em}
+  .hero-photo{padding-top:26px}
+}
+
+/* אזור חזון בדף הבית */
+.vision-text{max-width:760px;margin-bottom:44px}
+.vision-text p{font-size:18px}
+.home-vision + .home-articles{border-top:0;padding-top:8px}
+.home-vision .areas{margin-bottom:0}
+
+/* כרטיסיות מאמרים */
+.item[data-type="article"]{position:relative;background:#fff;border:1px solid var(--line);padding:28px 28px 24px;gap:12px;transition:border-color .2s,box-shadow .2s}
+.item[data-type="article"]:hover,.item[data-type="article"]:focus-within{border-color:var(--gold);box-shadow:0 8px 24px rgba(15,31,56,.07)}
+.item[data-type="article"] .meta{font-size:13px;letter-spacing:.02em}
+.item[data-type="article"] .meta .type{color:#9a7b2f;font-weight:500}
+.item[data-type="article"] h3{font-size:21px;color:var(--ink)}
+.item[data-type="article"] h3 a::after{content:"";position:absolute;inset:0}
+.item[data-type="article"] p:not(.meta){font-size:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.item[data-type="article"] .text-link{margin-top:auto;padding-top:6px;position:relative}
+
+.compare p+p{margin-top:12px}
+.note-box{margin:36px 0;padding:26px 30px;background:var(--sand);border-inline-start:3px solid var(--gold)}
+.note-box h3{font-size:21px;margin-bottom:12px}
+.note-box p{margin:0 0 10px;font-size:17.5px}
+.note-box p:last-child{margin-bottom:0}
+
+/* ===== פריסה רחבה ויישור אחיד (RTL) ===== */
+.more-row{text-align:center;margin-top:44px}
+p,li,h1,h2,h3,h4{text-align:start}
+.hero-brand,.stat,.btn,.more-row,.hero-photo{text-align:center}
+.page-hero .wrap.narrow{max-width:var(--max)}
+.page-hero h1,.page-hero p{max-width:900px}
+.prose p,.prose li{line-height:1.85}
+/* מדריך: כותרת בצד, תוכן ברוחב */
+.guide-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:0 64px;padding:56px 0;border-top:1px solid var(--line)}
+.guide-sec:first-child{border-top:0;padding-top:8px}
+.guide-sec > h2{margin:0;padding:0;border:0;font-size:clamp(26px,2.4vw,34px);position:sticky;top:104px;align-self:start}
+.guide-body > *{max-width:860px}
+.guide-body h3{font-size:23px;margin:34px 0 10px}
+.guide-body h3:first-child{margin-top:0}
+.guide-body p{margin-bottom:20px}
+.guide-body .compare{max-width:none}
+.guide-body .compare p{font-size:17.5px}
+@media (max-width:900px){
+  .guide-sec{grid-template-columns:1fr;gap:18px 0;padding:40px 0}
+  .guide-sec > h2{position:static}
+}
+/* מאמר: רוחב קריאה נוח וכותרת רחבה */
+article.prose.narrow{max-width:calc(var(--read) + 2 * var(--gutter))}
+.items{gap:40px 32px}
+.item[data-type="article"] h3{font-size:22px}
+.item[data-type="article"] p:not(.meta){font-size:16.5px;-webkit-line-clamp:5}
+.item[data-type="article"]{min-height:300px}
+
+/* מיתוג מעל התמונה: בתוך הזרימה, לא מעל הפנים בשום רוחב */
+.hero-photo{display:flex;flex-direction:column}
+.hero-brand{position:static;padding:34px 20px 12px;flex:none}
+.hero-brand b{font-size:28px;letter-spacing:.2em}
+.hero-brand span{font-size:13px;margin-top:10px}
+.hero-photo img{position:static;flex:1 1 0;min-height:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+@media (max-width:900px){
+  .hero-brand{padding:0 12px 18px}
+  .hero-brand b{font-size:22px}
+  .hero-brand span{font-size:11.5px}
+  .hero-photo img{flex:none;width:80%;max-width:340px;height:auto;margin:0 auto}
+}
+
+/* עמוד הרצאות */
+.talks-hero .ph-grid{grid-template-columns:minmax(0,2.3fr) minmax(0,.9fr);column-gap:64px;align-items:start}
+.talks-hero .ph-photo{grid-row:1}
+.talks-hero .ph-photo img{aspect-ratio:4/5}
+.talks-hero .ph-text p{max-width:none}
+.talks-hero .sub{font-family:var(--f-head);font-size:clamp(22px,2vw,28px);color:var(--blue);margin:-6px 0 22px}
+.talks-hero .cta-row{margin-top:30px}
+ul.two-col{columns:2;column-gap:48px;list-style:disc}
+ul.two-col li{break-inside:avoid;margin-bottom:12px;max-width:none}
+@media (max-width:900px){ ul.two-col{columns:1} .talks-hero .ph-grid{grid-template-columns:1fr} }
+/* לוגואים: על כל רוחב המקטע, בצבע */
+.hosts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0;border:1px solid var(--line);background:#fff;list-style:none}
+.hosts li{height:150px;display:flex;align-items:center;justify-content:center;padding:26px 30px;border-inline-start:1px solid var(--line)}
+.hosts li:first-child{border-inline-start:0}
+.hosts a{display:flex;align-items:center;justify-content:center;height:100%;width:100%}
+.hosts img{height:100%;width:auto;max-width:100%;max-height:96px;object-fit:contain;filter:none;opacity:1;mix-blend-mode:normal}
+@media (max-width:900px){ .hosts{grid-template-columns:repeat(2,minmax(0,1fr))} .hosts li{height:120px;border-bottom:1px solid var(--line)} .hosts li:nth-child(2n+1){border-inline-start:0} .hosts li:nth-child(2n){border-inline-start:1px solid var(--line)} }
+/* גלריה: גריד מאוזן */
+.shots{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.shot{margin:0;break-inside:auto}
+.shot-open{aspect-ratio:4/3;overflow:hidden}
+.shot-open img{width:100%;height:100%;object-fit:cover}
+.shot.fit-contain .shot-open{background:#121212}
+.shot.fit-contain .shot-open img{object-fit:contain}
+@media (max-width:900px){ .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} }
+@media (max-width:520px){ .shots{grid-template-columns:1fr} }
+.testimonials{gap:40px 64px}
+.testimonial blockquote{font-size:22px}
+.testimonial .pending{display:block;font-style:normal;font-size:13.5px;color:#9a7b2f;margin-top:8px}
+.prose > .guide-sec{max-width:none}
+.testimonial audio{display:block;width:100%;max-width:420px;margin-top:14px}
