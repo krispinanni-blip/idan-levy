@@ -1,12 +1,14 @@
 /* תפריט, כותרת תחתונה והצגת התוכן מתוך content/data.js
    האתר מוכן לשפה נוספת: השפה נקבעת לפי <html lang>, והטקסטים הקבועים נמצאים ב-STRINGS.
-   לגרסה אנגלית בעתיד: להשלים STRINGS.en ו-NAV.en, ולבנות עמודים בתיקייה en/ עם lang="en" dir="ltr". */
+   הגרסה האנגלית נמצאת בתיקייה en/ (lang="en" dir="ltr"); הנתונים שלה ב-content/data-en.js. */
 (function () {
   const DATA = window.SITE_DATA || {};
   const C = DATA.contact || {};
   const body = document.body;
   const ROOT = body.dataset.root || "";   // "" בעמודים הראשיים, "../" בעמודים שבתוך תיקייה
   const PAGE = body.dataset.page || "";
+  const LROOT = body.dataset.lroot ?? ROOT;   // שורש השפה: בעברית זהה ל-ROOT, באנגלית התיקייה en/ (קישורי ניווט ומאמרים)
+  const ALT = body.dataset.alt || "";          // הנתיב לעמוד המקביל בשפה השנייה
   const LANG = (document.documentElement.lang || "he").slice(0, 2);
 
   // ---------- טקסטים קבועים לפי שפה ----------
@@ -32,7 +34,34 @@
       a11y: "הצהרת נגישות", privacy: "מדיניות פרטיות",
       readinessSubject: "Family Office Readiness Check",
       talkSubject: "תיאום הרצאה או סדנה",
-      talkBody: "שם:\nארגון:\nאימייל:\nתיאור קצר של הקהל או האירוע:\n"
+      talkBody: "שם:\nארגון:\nאימייל:\nתיאור קצר של הקהל או האירוע:\n",
+      typeGroup: "סוג תוכן", topicGroup: "קטגוריה", search: "חיפוש", listenFeedback: "האזנה למשוב",
+      switchTo: "EN", switchLang: "en", switchLabel: "English"
+    },
+    en: {
+      locale: "en-US",
+      menu: "Menu",
+      navLabel: "Main navigation",
+      homeLabel: "Idan Levy, home page",
+      types: { article: "Article", analysis: "Analysis", video: "Video", interview: "Interview", podcast: "Podcast", guide: "Guide" },
+      typesPlural: { article: "Articles", analysis: "Analyses", video: "Videos", interview: "Interviews", podcast: "Podcasts", guide: "Guides" },
+      read: "Read", readArticle: "Read the article", watch: "Watch", listen: "Listen", open: "Details",
+      play: "Play video",
+      enlarge: "Enlarge image", close: "Close", prev: "Previous image", next: "Next image",
+      online: "Online",
+      eventSite: "Event website",
+      talkLink: "Event details",
+      photo: "Photo",
+      all: "All", allTopics: "All topics",
+      results: (n, art) => art ? (n === 1 ? "1 article" : `${n} articles`) : (n === 1 ? "1 item" : `${n} items`),
+      noResults: "No matching items found. Clear the filter and try again.",
+      disclaimer: "The content of this website and any professional support do not constitute investment advice, investment marketing or an offer to raise capital.",
+      a11y: "Accessibility statement", privacy: "Privacy policy",
+      readinessSubject: "Family Office Readiness Check",
+      talkSubject: "Booking a talk or workshop",
+      talkBody: "Name:\nOrganization:\nEmail:\nShort description of the audience or event:\n",
+      typeGroup: "Content type", topicGroup: "Category", search: "Search", listenFeedback: "Listen to the feedback",
+      switchTo: "עברית", switchLang: "he", switchLabel: "עברית"
     }
   };
   const T = STRINGS[LANG] || STRINGS.he;
@@ -48,16 +77,30 @@
       { id: "readiness", href: "readiness.html", label: "ליווי לחברות" },
       { id: "about", href: "about.html", label: "אודות" },
       { id: "contact", href: "contact.html", label: "יצירת קשר", small: true }
+    ],
+    en: [
+      { id: "home", href: "index.html", label: "Home", footerOnly: true },
+      { id: "family-office", href: "family-office.html", label: "The Family Office World" },
+      { id: "library", href: "library.html", label: "Articles & Insights", requires: "library" },
+      { id: "events", href: "events.html", label: "Events", requires: "events" },
+      { id: "speaking", href: "speaking.html", label: "Talks & Workshops" },
+      { id: "readiness", href: "readiness.html", label: "Support for Companies" },
+      { id: "about", href: "about.html", label: "About" },
+      { id: "contact", href: "contact.html", label: "Contact", small: true }
     ]
   }[LANG] || [];
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const url = p => /^(https?:|mailto:|tel:)/.test(p) ? p : ROOT + p;
+  const lurl = p => /^(https?:|mailto:|tel:)/.test(p) ? p : LROOT + p;   // קישור לעמוד באותה שפה
   const ofLang = x => (x.lang || "he") === LANG;
 
   // ---------- נתונים ----------
   const TOPICS = {};
   (DATA.topics || []).forEach(t => { TOPICS[t.id] = t[LANG] || t.he || t.id; });
+
+  const GALLERY = (LANG === "en" && DATA.gallery_en) || DATA.gallery || [];
+  const HOSTS = (LANG === "en" && DATA.hosts_en) || DATA.hosts || [];
 
   function library() {
     // draft: true = טיוטה מוסתרת. בלי תאריך, הסדר נקבע לפי order (לא ממציאים תאריכים)
@@ -78,8 +121,8 @@
     featuredHome: featured("home").length > 0,
     featuredFo: featured("fo").length > 0,
     events: upcomingEvents().length > 0,
-    hosts: (DATA.hosts || []).some(h => h.logo),
-    gallery: (DATA.gallery || []).length > 0,
+    hosts: HOSTS.some(h => h.logo),
+    gallery: GALLERY.length > 0,
     testimonials: (DATA.testimonials || []).filter(ofLang).length > 0
   };
 
@@ -128,14 +171,16 @@
   const header = document.getElementById("site-header");
   if (header) {
     const items = visibleNav.filter(n => !n.footerOnly).map(n =>
-      `<li${n.small ? ' class="nav-small"' : ""}><a href="${url(n.href)}"${n.id === PAGE ? ' aria-current="page"' : ""}>${n.label}</a></li>`
+      `<li${n.small ? ' class="nav-small"' : ""}><a href="${lurl(n.href)}"${n.id === PAGE ? ' aria-current="page"' : ""}>${n.label}</a></li>`
     ).join("");
+    const langLink = ALT ? `<a class="lang-switch" href="${esc(ALT)}" lang="${T.switchLang}" hreflang="${T.switchLang}" aria-label="${T.switchLabel}">${T.switchTo}</a>` : "";
     header.className = "site";
     header.innerHTML =
       `<nav class="wrap nav" aria-label="${T.navLabel}">
-        <a href="${url("index.html")}" class="logo" aria-label="${T.homeLabel}"><b>IDAN LEVY</b><span>Family Offices · Private Capital</span></a>
+        <a href="${lurl("index.html")}" class="logo" aria-label="${T.homeLabel}"><b>IDAN LEVY</b><span>Family Offices · Private Capital</span></a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">${T.menu}</button>
         <ul id="nav-links">${items}</ul>
+        ${langLink}
       </nav>`;
     const btn = header.querySelector(".menu-btn"), ul = header.querySelector("#nav-links");
     btn.addEventListener("click", () => btn.setAttribute("aria-expanded", ul.classList.toggle("open")));
@@ -147,12 +192,12 @@
   // ---------- כותרת תחתונה ----------
   const footer = document.getElementById("site-footer");
   if (footer) {
-    const links = visibleNav.map(n => `<li><a href="${url(n.href)}">${n.label}</a></li>`).join("");
+    const links = visibleNav.map(n => `<li><a href="${lurl(n.href)}">${n.label}</a></li>`).join("");
     footer.className = "site";
     footer.innerHTML =
       `<div class="wrap">
         <div class="foot-grid">
-          <div class="foot-name"><b>IDAN LEVY</b>עידן לוי</div>
+          <div class="foot-name"><b>IDAN LEVY</b>${LANG === "he" ? "עידן לוי" : "Family Offices · Private Capital"}</div>
           <ul>${links}</ul>
           <ul>
             <li><a href="${esc(C.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -162,7 +207,7 @@
         </div>
         <div class="foot-legal">
           <p>${T.disclaimer}</p>
-          <p>© ${new Date().getFullYear()} Idan Levy · <a href="${url("accessibility.html")}">${T.a11y}</a> · <a href="${url("privacy.html")}">${T.privacy}</a></p>
+          <p>© ${new Date().getFullYear()} Idan Levy · <a href="${lurl("accessibility.html")}">${T.a11y}</a> · <a href="${lurl("privacy.html")}">${T.privacy}</a></p>
         </div>
       </div>`;
   }
@@ -182,7 +227,7 @@
   document.querySelectorAll("[data-show-if-not]").forEach(el => { if (has[el.dataset.showIfNot]) el.hidden = true; });
 
   // ---------- תבניות תצוגה ----------
-  function itemHref(a) { return a.url ? url(a.url) : (a.externalUrl || a.listenUrl || ""); }
+  function itemHref(a) { return a.url ? lurl(a.url) : (a.externalUrl || a.listenUrl || ""); }
   function itemCard(a) {
     const href = itemHref(a);
     const ext = !a.url && href;
@@ -251,7 +296,7 @@
     const who = [t.role, t.org].filter(Boolean).map(esc).join(", ");
     return `<figure class="testimonial">
       <blockquote>${esc(t.text)}</blockquote>
-      <figcaption><b>${esc(t.name)}</b>${who ? `<span>${who}</span>` : ""}${t.audio ? `<audio controls preload="none" src="${url(t.audio)}" aria-label="האזנה למשוב"></audio>` : ""}${t.pending ? `<em class="pending">${esc(t.pending)}</em>` : ""}</figcaption>
+      <figcaption><b>${esc(t.name)}</b>${who ? `<span>${who}</span>` : ""}${t.audio ? `<audio controls preload="none" src="${url(t.audio)}" aria-label="${T.listenFeedback}"></audio>` : ""}${t.pending ? `<em class="pending">${esc(t.pending)}</em>` : ""}</figcaption>
     </figure>`;
   }
 
@@ -263,8 +308,8 @@
       case "featured-home": el.innerHTML = featured("home").slice(0, limit).map(itemCard).join(""); break;
       case "featured-fo": el.innerHTML = featured("fo").slice(0, limit).map(itemCard).join(""); break;
       case "events": el.innerHTML = upcomingEvents().slice(0, limit).map(eventRow).join(""); break;
-      case "hosts": el.innerHTML = (DATA.hosts || []).filter(h => h.logo).map(hostLogo).join(""); break;
-      case "gallery": el.innerHTML = (DATA.gallery || []).map(galleryItem).join(""); break;
+      case "hosts": el.innerHTML = HOSTS.filter(h => h.logo).map(hostLogo).join(""); break;
+      case "gallery": el.innerHTML = GALLERY.map(galleryItem).join(""); break;
       case "testimonials": el.innerHTML = (DATA.testimonials || []).filter(ofLang).map(testimonialItem).join(""); break;
       case "talks":
         el.innerHTML = (DATA.talks || []).filter(ofLang).slice().sort((a, b) => b.sortDate.localeCompare(a.sortDate)).slice(0, limit).map(talkCard).join("");
@@ -273,7 +318,7 @@
   });
 
   // ---------- הגדלת תמונה מהגלריה ----------
-  const shots = DATA.gallery || [];
+  const shots = GALLERY;
   if (document.querySelector(".shot-open")) {
     const dlg = document.createElement("dialog");
     dlg.className = "lightbox";
@@ -328,19 +373,19 @@
 
     let html = "";
     if (types.length > 1) {
-      html += `<div class="chips" role="group" aria-label="סוג תוכן">
+      html += `<div class="chips" role="group" aria-label="${T.typeGroup}">
         <button type="button" data-type="">${T.all}</button>
         ${types.map(t => `<button type="button" data-type="${esc(t)}">${T.typesPlural[t] || t}</button>`).join("")}
       </div>`;
     }
     if (topics.length > 1) {
-      html += `<div class="chips" role="group" aria-label="קטגוריה">
+      html += `<div class="chips" role="group" aria-label="${T.topicGroup}">
         <button type="button" data-topic="">${T.all}</button>
         ${topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(TOPICS[t])}</button>`).join("")}
       </div>`;
     }
     if (items.length >= 6) {
-      html += `<label class="field search"><span class="sr-only">חיפוש</span><input id="library-search" type="search" placeholder="חיפוש" autocomplete="off"></label>`;
+      html += `<label class="field search"><span class="sr-only">${T.search}</span><input id="library-search" type="search" placeholder="${T.search}" autocomplete="off"></label>`;
     }
     if (html && controls) controls.innerHTML = html; else if (controls) controls.hidden = true;
 

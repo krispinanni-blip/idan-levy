@@ -33,7 +33,7 @@ h1,h2,h3{font-family:var(--f-head);font-weight:500;line-height:1.22;color:var(--
 h1{font-weight:400}
 .ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 h1 .ltr,h2 .ltr,h3 .ltr{white-space:nowrap}
-[lang="en"]{font-family:var(--f-latin);font-weight:500;letter-spacing:-.005em}
+[lang="en"]:not(html){font-family:var(--f-latin);font-weight:500;letter-spacing:-.005em}
 strong,b{font-weight:500}
 
 /* כפתורים וקישורים */
@@ -546,3 +546,13 @@ ul.two-col li{break-inside:avoid;margin-bottom:12px;max-width:none}
 .testimonial .pending{display:block;font-style:normal;font-size:13.5px;color:#9a7b2f;margin-top:8px}
 .prose > .guide-sec{max-width:none}
 .testimonial audio{display:block;width:100%;max-width:420px;margin-top:14px}
+
+/* שפה: מתג עברית/English בתפריט, והתאמות לכיוון משמאל לימין */
+.lang-switch{border:1px solid var(--line);padding:5px 10px;font-size:13.5px;letter-spacing:.06em;line-height:1.4;flex-shrink:0}
+.lang-switch:hover{border-color:var(--ink)}
+@media (max-width:1100px){.nav{justify-content:flex-start;gap:12px}.logo{margin-inline-end:auto}.lang-switch{order:2}.menu-btn{order:3}}
+html[dir="ltr"] .lightbox .lb-prev{right:auto;left:16px}
+html[dir="ltr"] .lightbox .lb-next{left:auto;right:16px}
+html[dir="ltr"] .skip{right:auto;left:16px}
+html[dir="ltr"] body{font-family:var(--f-body)}
+@media (max-width:1280px){html[lang="en"] .nav{gap:28px}html[lang="en"] .nav ul{gap:18px;font-size:14.5px}}
