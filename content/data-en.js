@@ -5,13 +5,178 @@
   {
    "type": "article",
    "lang": "en",
+   "title": "$109 Million for an Israeli Sensor: What We Can Learn from Koch's Investment in Vayyar",
+   "excerpt": "In November 2019, Koch Disruptive Technologies led a $109 million Series D round in the Israeli company Vayyar Imaging. Participants also included Regal Four and existing investors.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/koch-vayyar-109m-sensor-investment.html",
+   "order": 1
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "Before Google Acquired Waze: The Private Capital That Came from Hong Kong",
+   "excerpt": "In October 2011, when Waze was still an independent company, it raised $30 million in a round in which Horizons Ventures, which managed private venture capital investments for Li Ka-shing, and investment bodies from the Kleiner Perkins group…",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/waze-horizons-ventures-hong-kong-capital.html",
+   "order": 2
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "Even $300 Million Does Not Guarantee Success: The Case of Landa Digital Printing",
+   "excerpt": "In 2018, Landa Digital Printing announced a $300 million capital raise, led by SKion and with the participation of ALTANA, an existing shareholder.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/landa-digital-printing-300m-lessons.html",
+   "order": 3
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "Why Did the Family Behind LEGO Enter Digital Education?",
+   "excerpt": "In October 2022, KIRKBI, the family holding and investment company behind the LEGO brand, announced an agreement to acquire full ownership of BrainPOP.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/kirkbi-lego-family-brainpop-digital-education.html",
+   "order": 4
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "A Family Buys a Public Investment Platform: What Does the Elron Deal Teach?",
+   "excerpt": "In September 2024, Arieli EL, part of an investment group with roots in a Family Office, completed the acquisition of a 59.14% controlling stake in Elron Ventures for $53.2 million.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/elron-ventures-family-acquires-public-investment-platform.html",
+   "order": 5
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "From Marius Nacht to aMoon: What Is a Real Investment Mandate in Healthcare?",
+   "excerpt": "Marius Nacht, a co-founder of Check Point, is a co-founder of the aMoon funds and their anchor investor.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/marius-nacht-amoon-health-investment-mandate.html",
+   "order": 6
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "How Capital Created in the Pharmaceutical Industry Returns to Fund Biotechnology: Arkin Capital",
+   "excerpt": "According to Arkin Capital, Murray Arkin built a pharmaceutical business that was acquired in 2005 for more than $800 million.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/arkin-capital-pharma-capital-funds-biotech.html",
+   "order": 7
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "Green Hydrogen and Patient Capital: The Partners Who Invested in H2Pro",
+   "excerpt": "H2Pro was founded in 2019 based on research by hydrogen experts from the Technion.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/green-hydrogen-patient-capital-h2pro.html",
+   "order": 8
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "The Kahn Family of Maurice Kahn and the Fund That Connects AI, Cyber and Acquisitions",
+   "excerpt": "In May 2026, the managers of AlphaDrive announced the establishment of a $100 million fund focused on artificial intelligence and cyber.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/alphadrive-ai-cyber-family-backed-fund.html",
+   "order": 9
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "Atooro: When an Israeli Family Chooses to Invest Specifically in the Early Stages of Deep Tech",
+   "excerpt": "One of the challenges in identifying private investors is knowing whether the family makes investments at all at the stage where the company is.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/atooro-israeli-family-early-stage-deep-tech.html",
+   "order": 10
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "What Do FoodTech Investors Look For? The Case of Remilk and CPT Capital",
+   "excerpt": "In January 2022, the Israeli company Remilk announced a $120 million Series B raise led by Hanaco Ventures. Participants included CPT Capital, Idan and Gil Ofer, and other investors.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/foodtech-investors-remilk-cpt-capital.html",
+   "order": 11
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "Family Capital in Public Companies: Exor's €2.8 Billion in Philips",
+   "excerpt": "In August 2023, Exor, the holding company controlled by the descendants of the Agnelli family, announced the acquisition of 15% of the shares of Philips.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/exor-philips-family-capital-public-companies.html",
+   "order": 12
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "70% of the Capital Comes from Abroad: What Israeli Companies Need to Understand About the Investor Map",
+   "excerpt": "The Israel Innovation Authority's 2026 report found that in 2025 about 70% of the capital invested in venture capital in Israeli high-tech companies came from bodies classified as foreign according to the location of their headquarters.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/70-percent-foreign-capital-israeli-companies.html",
+   "order": 13
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "How a Public Grant and Family Capital Can Jointly Finance a Deep-Tech Company",
+   "excerpt": "Companies developing research-intensive technology sometimes need to raise significant amounts before they have a commercial product.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/public-grants-and-family-capital-deep-tech.html",
+   "order": 14
+  },
+  {
+   "type": "article",
+   "lang": "en",
+   "title": "$320 Million for a Growth Fund: Why Family Capital Is Interested in Mature Israeli Companies",
+   "excerpt": "On November 23, 2026, Key1 Capital announced a first close of its second fund, with commitments of $320 million.",
+   "topics": [
+    "technology"
+   ],
+   "url": "articles/key1-capital-320m-growth-fund-family-capital.html",
+   "order": 15
+  },
+  {
+   "type": "article",
+   "lang": "en",
    "title": "What Is a Family Office, Really?",
    "excerpt": "The term Family Office sounds like a description of a particular kind of investor, but in fact it describes a way of organizing the management of the affairs of a wealthy family.",
    "topics": [
     "family-office"
    ],
    "url": "articles/what-is-a-family-office.html",
-   "order": 1,
+   "order": 16,
    "home": 1
   },
   {
@@ -23,7 +188,7 @@
     "family-wealth"
    ],
    "url": "articles/the-handover-conversation.html",
-   "order": 2
+   "order": 17
   },
   {
    "type": "article",
@@ -34,7 +199,7 @@
     "family-office"
    ],
    "url": "articles/how-source-of-capital-shapes-a-family-office.html",
-   "order": 3
+   "order": 18
   },
   {
    "type": "article",
@@ -45,7 +210,7 @@
     "entrepreneurs"
    ],
    "url": "articles/why-a-good-pitch-can-miss.html",
-   "order": 4,
+   "order": 19,
    "home": 2,
    "fo": 1
   },
@@ -58,7 +223,7 @@
     "entrepreneurs"
    ],
    "url": "articles/know-the-people-behind-the-family-office.html",
-   "order": 5
+   "order": 20
   },
   {
    "type": "article",
@@ -69,7 +234,7 @@
     "entrepreneurs"
    ],
    "url": "articles/first-message-to-a-family-office.html",
-   "order": 6,
+   "order": 21,
    "fo": 2
   },
   {
@@ -81,7 +246,7 @@
     "entrepreneurs"
    ],
    "url": "articles/checking-a-promise-of-access.html",
-   "order": 7,
+   "order": 22,
    "fo": 4
   },
   {
@@ -93,7 +258,7 @@
     "family-wealth"
    ],
    "url": "articles/when-the-next-generation-has-its-own-career.html",
-   "order": 8
+   "order": 23
   },
   {
    "type": "article",
@@ -104,7 +269,7 @@
     "family-wealth"
    ],
    "url": "articles/women-in-family-wealth-transfer.html",
-   "order": 9
+   "order": 24
   },
   {
    "type": "article",
@@ -115,7 +280,7 @@
     "investments"
    ],
    "url": "articles/what-family-offices-bring-to-private-investment.html",
-   "order": 10,
+   "order": 25,
    "home": 3,
    "fo": 3
   },
@@ -128,7 +293,7 @@
     "investments"
    ],
    "url": "articles/how-co-investment-changes-the-conversation.html",
-   "order": 11
+   "order": 26
   },
   {
    "type": "article",
@@ -139,7 +304,7 @@
     "investments"
    ],
    "url": "articles/ai-and-crypto-interest-vs-exposure.html",
-   "order": 12
+   "order": 27
   },
   {
    "type": "article",
@@ -150,7 +315,7 @@
     "investments"
    ],
    "url": "articles/what-portfolio-data-shows-about-private-markets.html",
-   "order": 13
+   "order": 28
   },
   {
    "type": "article",
@@ -161,7 +326,7 @@
     "investments"
    ],
    "url": "articles/where-family-offices-invest-venture-capital.html",
-   "order": 14
+   "order": 29
   },
   {
    "type": "article",
@@ -172,7 +337,7 @@
     "family-office"
    ],
    "url": "articles/institutional-practices-in-private-family-capital.html",
-   "order": 15
+   "order": 30
   },
   {
    "type": "article",
@@ -183,7 +348,7 @@
     "family-office"
    ],
    "url": "articles/cybersecurity-as-a-management-issue.html",
-   "order": 16
+   "order": 31
   }
  ],
  "talks": [
