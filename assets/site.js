@@ -73,6 +73,7 @@
       { id: "family-office", href: "family-office.html", label: "עולם הפמילי אופיס" },
       { id: "library", href: "library.html", label: "מאמרים ותובנות", requires: "library" },
       { id: "events", href: "events.html", label: "אירועים", requires: "events" },
+      { id: "conferences", href: "conferences.html", label: "מדריך כנסים" },
       { id: "speaking", href: "speaking.html", label: "הרצאות וסדנאות" },
       { id: "readiness", href: "readiness.html", label: "ליווי לחברות" },
       { id: "about", href: "about.html", label: "אודות" },
